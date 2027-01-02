@@ -660,11 +660,152 @@ body{background-color:#f0f5f3;background-image:radial-gradient(ellipse at 3% 9%,
  #sideTip{display:none}
  #sideWrap #chapters a.pick{box-shadow:inset 0 1px 1px #ffffff66}
 }
+
+/* TiAmif / read-only page indicator and pointer-local card lighting */
+#nav .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px}
+#nav .brand-lockup{display:flex;align-items:center;gap:clamp(14px,2.2vw,36px);min-width:0;justify-self:start}
+#nav .brand{white-space:nowrap;flex-shrink:0}
+#nav .author-signature{display:inline-flex;align-items:center;white-space:nowrap;border-left:1px solid #bacdc6;padding-left:clamp(12px,1.5vw,24px);font-family:var(--font);font-size:clamp(15px,1.3vw,19px);font-weight:650;letter-spacing:.035em;color:#315e59}
+#nav .page-indicator{display:flex;align-items:center;gap:10px;justify-self:center;min-width:0;max-width:100%;white-space:nowrap;user-select:none;cursor:default}
+#nav .page-indicator .page-dot{display:block;width:7px;height:7px;border-radius:50%;background:#259e89;box-shadow:0 0 0 4px #259e8917;flex-shrink:0}
+#nav .page-indicator .page-caption{font-size:11px;color:#698580;letter-spacing:.08em}
+#nav #currentPage{font-size:15px;font-weight:640;color:#173d38;overflow:hidden;text-overflow:ellipsis}
+#nav .paper{justify-self:end}
+#ui .branches a{--spot-x:50%;--spot-y:50%;--spot-rx:0deg;--spot-ry:0deg;isolation:isolate;transform-origin:center;transition:transform .25s cubic-bezier(.2,.8,.25,1),box-shadow .25s,border-color .25s,color .2s;background:radial-gradient(ellipse at 0 50%,var(--light),transparent 79%),linear-gradient(125deg,#233237,#162428 78%)}
+#ui .branches a::before{display:block;content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;background:radial-gradient(circle 105px at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--glow) 27%,transparent) 0%,color-mix(in srgb,var(--glow) 12%,transparent) 42%,transparent 100%);opacity:0;pointer-events:none;z-index:-1;transition:opacity .23s}
+#ui .branches a::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 110px at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--glow) 65%,transparent),transparent 82%);padding:1px;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity .23s}
+#ui .branches a:hover,#ui .branches a:focus-visible,#ui .branches a:active{color:#f4fbf9;background:radial-gradient(ellipse at 0 50%,var(--light),transparent 79%),linear-gradient(125deg,#233237,#162428 78%);border-color:#284744;box-shadow:inset 0 1px 1px #ffffff10,0 4px 8px #102c2729,0 13px 24px #102c273b;transform:perspective(750px) translateY(-5px) rotateX(var(--spot-rx)) rotateY(var(--spot-ry))}
+#ui .branches a:hover::before,#ui .branches a:focus-visible::before,#ui .branches a:hover::after,#ui .branches a:focus-visible::after{opacity:1}
+#ui .branches a:active{transform:perspective(750px) translateY(-1px) rotateX(var(--spot-rx)) rotateY(var(--spot-ry)) scale(.99)}
+@media(max-width:1030px){
+ #nav .bar{display:flex;gap:10px}
+ #nav .brand-lockup{gap:9px}
+ #nav .author-signature{padding-left:9px;font-size:13px}
+ #nav .page-indicator{margin-left:auto;gap:6px}
+ #nav .page-indicator .page-caption{display:none}
+ #nav #currentPage{font-size:13px}
+ #nav .paper{margin-left:0;flex-shrink:0}
+ #nav #mobile{margin-right:0;flex-shrink:0}
+}
+@media(max-width:560px){
+ #nav .bar{gap:7px}
+ #nav .brand-lockup{gap:6px}
+ #nav .author-signature{font-size:11px;padding-left:6px;letter-spacing:0}
+ #nav .brand{font-size:18px}
+ #nav .brand svg{width:24px;margin-right:4px}
+ #nav .page-indicator .page-dot{display:none}
+ #nav #currentPage{font-size:11px}
+ #nav .paper{font-size:0;gap:0;padding:6px}
+ #nav .paper i{width:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ui .branches a,#ui .branches a::before,#ui .branches a::after{transition:none}
+ #ui .branches a:hover,#ui .branches a:focus-visible,#ui .branches a:active{transform:none}
+}
+
+/* Emerald select controls — a layered, animated, keyboard-operable menu. */
+#ui .field{gap:8px;min-width:0}
+#ui select:not(#speed),#human #clip{color:#f1fff7;background:linear-gradient(155deg,#246b53,#124634 72%);border-color:#235c46;box-shadow:inset 0 1px 1px #d5ffe62e,0 2px 5px #103d2e24;transition:transform .22s,box-shadow .22s,background .22s}
+#ui select:not(#speed):not(:disabled):hover,#human #clip:hover{transform:translateY(-2px);background:linear-gradient(155deg,#328361,#18563e);box-shadow:inset 0 1px 1px #d5ffe655,0 5px 11px #174a3338}
+#ui .fv-select{position:relative;display:inline-flex;min-width:0;max-width:100%}
+#ui .fv-select.open{z-index:42}
+#ui .fv-select .fv-trigger{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:39px;min-width:118px;max-width:100%;padding:9px 12px 9px 15px;border:1px solid #285f47;border-radius:12px;color:#effcf5;font:inherit;font-weight:600;line-height:1.35;text-align:left;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 0%,#52a97a26,transparent 72%),linear-gradient(155deg,#246c50,#124431 78%);box-shadow:inset 0 1px 1px #e3ffe53b,inset 0 -2px 3px #092e2639,0 3px 5px #16473120;transition:transform .24s cubic-bezier(.2,.8,.25,1),box-shadow .24s,border-color .24s,background .24s}
+#ui .fv-trigger .fv-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ui .fv-trigger::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 15%,#afffc121 47%,transparent 77%);transform:translateX(-105%);pointer-events:none;z-index:-1}
+#ui .fv-trigger:not(:disabled):hover,#ui .fv-select.open .fv-trigger{background:radial-gradient(ellipse at 16% 0%,#76dca82b,transparent 75%),linear-gradient(155deg,#317c59,#18573d 85%);border-color:#44956b;transform:translateY(-2px);box-shadow:inset 0 1px 2px #d5ffe65c,0 5px 9px #174a3329,0 9px 18px #113c2823}
+#ui .fv-trigger:not(:disabled):hover::before{animation:fv-select-shine .64s ease-out}
+@keyframes fv-select-shine{to{transform:translateX(115%)}}
+#ui .fv-trigger:active{transform:translateY(0) scale(.98)}
+#ui .fv-trigger:focus-visible{outline:2px solid #5ebd8f;outline-offset:3px}
+#ui .fv-trigger:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+#ui .fv-chevron{width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;border-radius:7px;background:#b5f4ca12;box-shadow:inset 0 1px 1px #d1ffde20;color:#bbf2d0;transition:transform .27s cubic-bezier(.24,.9,.25,1),background .2s}
+#ui .fv-chevron svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.23,.9,.28,1)}
+#ui .fv-select.open .fv-chevron{background:#b5f4ca22}
+#ui .fv-select.open .fv-chevron svg{transform:rotate(180deg)}
+#ui .fv-menu{position:absolute;z-index:43;top:calc(100% + 8px);right:0;min-width:max(100%,156px);max-width:min(290px,85vw);max-height:min(300px,45vh);overflow:auto;display:grid;gap:3px;padding:6px;box-sizing:border-box;isolation:isolate;border:1px solid #a3c8ae;background:linear-gradient(145deg,#f9fffa,#e9f4ed);border-radius:15px;box-shadow:inset 0 1px 2px #fff,0 6px 12px #16332520,0 18px 35px #102d232b;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-7px) scale(.96);transform-origin:top right;transition:transform .24s cubic-bezier(.2,.85,.23,1.13),opacity .16s,visibility 0s .24s}
+#ui .fv-select.open .fv-menu{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0) scale(1);transition-delay:0s}
+#ui .fv-select.up .fv-menu{top:auto;bottom:calc(100% + 8px);transform-origin:bottom right}
+#ui .fv-select.left .fv-menu{right:auto;left:0;transform-origin:top left}
+#ui .fv-menu .fv-option{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;min-height:34px;padding:8px 11px;border-radius:9px;color:#214c38;cursor:pointer;font-size:13px;font-weight:530;line-height:1.35;transition:background .18s,transform .18s,color .18s,box-shadow .18s}
+#ui .fv-option .fv-check{opacity:0;color:#317b51;font-size:13px;font-weight:800}
+#ui .fv-option[aria-selected="true"]{background:linear-gradient(135deg,#d6efdf,#c0e3cd);font-weight:650;box-shadow:inset 0 1px 1px #fff9}
+#ui .fv-option[aria-selected="true"] .fv-check{opacity:1}
+#ui .fv-option.is-active,#ui .fv-option:hover{background:#bce8cf;color:#154b30;transform:translateX(2px);box-shadow:0 2px 5px #215d3617}
+#ui .fv-option[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+@media(max-width:560px){
+ #ui .field{gap:5px}
+ #ui .fv-select .fv-trigger{min-height:34px;min-width:96px;gap:7px;padding:7px 8px 7px 10px;font-size:12px}
+ #ui .fv-chevron{width:18px;height:18px;flex-basis:18px}
+}
+@media(prefers-reduced-motion:reduce){#ui .fv-trigger,#ui .fv-menu,#ui .fv-option,#ui .fv-chevron svg{transition:none!important;animation:none!important}}
+
+/* Unified emerald controls. Keep the jelly navigation and all scientific colors independent. */
+:root{
+ --fv-control-bg:radial-gradient(ellipse at 15% 0%,#52a97a26,transparent 72%),linear-gradient(155deg,#246c50,#124431 78%);
+ --fv-control-hover:radial-gradient(ellipse at 16% 0%,#76dca82b,transparent 75%),linear-gradient(155deg,#317c59,#18573d 85%);
+ --fv-control-border:#285f47;
+ --fv-control-shadow:inset 0 1px 1px #e3ffe53b,inset 0 -2px 3px #092e2639,0 3px 5px #16473120;
+ --fv-control-lift:inset 0 1px 2px #d5ffe65c,0 5px 9px #174a3329,0 9px 18px #113c2823;
+ --fv-control-selected:linear-gradient(155deg,#c4ecd3,#8ecea6);
+}
+#ui :is(.btn,.spotlabel b,.camButtons button,#jumps button,#togglePlay,#startOver),
+#human :is(.bones,.resetview,.play,#download,#peak),
+#nav :is(.paper,#mobile){
+ background:var(--fv-control-bg);color:#effcf5;border:1px solid var(--fv-control-border);
+ box-shadow:var(--fv-control-shadow);
+ transition:transform .24s cubic-bezier(.2,.8,.25,1),box-shadow .24s,border-color .24s,background .24s,color .2s
+}
+#ui :is(.btn,.camButtons button,#jumps button,#togglePlay,#startOver):not(:disabled):hover,
+#ui .hotspot:hover .spotlabel b,
+#human :is(.bones,.resetview,.play,#download,#peak):not(:disabled):hover,
+#nav :is(.paper,#mobile):hover{
+ background:var(--fv-control-hover);color:#fff;border-color:#44956b;transform:translateY(-2px);box-shadow:var(--fv-control-lift)
+}
+#ui :is(.btn,.camButtons button,#jumps button,#togglePlay,#startOver):not(:disabled):active,
+#ui .hotspot:active .spotlabel b,
+#human :is(.bones,.resetview,.play,#download,#peak):not(:disabled):active,
+#nav :is(.paper,#mobile):active{
+ transform:translateY(0) scale(.97);box-shadow:inset 0 2px 5px #082c2160,0 1px 1px #24583b20
+}
+#ui #togglePlay:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+#ui #startOver{border-radius:9px;padding:7px;justify-content:center;flex-shrink:0}
+#human #peak{border-radius:7px;padding:4px 8px}
+#human #download{border-radius:10px}
+#ui #speed{color:#effcf5;background:var(--fv-control-bg);border:1px solid var(--fv-control-border);box-shadow:var(--fv-control-shadow);color-scheme:dark;transition:transform .24s,box-shadow .24s}
+#ui #speed:hover{background:var(--fv-control-hover);transform:translateY(-2px);box-shadow:var(--fv-control-lift)}
+#ui #speed option,#human #clip option{background:#164d38;color:#f1fff7}
+#ui :is(#measure,#group,#version.seg),#human .rates{
+ background:linear-gradient(155deg,#235740,#123e2c);color:#e5f6eb;border:1px solid #295e43;
+ box-shadow:inset 0 1px 2px #d2f4dc25,inset 0 -2px 3px #0b332634,0 2px 5px #143a3024
+}
+#ui .seg button,#human .rates button{
+ background:transparent;color:#e7f9ed;transition:color .2s,background .2s,transform .22s,box-shadow .2s
+}
+#ui .seg button:not([aria-pressed="true"]):hover,#human .rates button:not(.active):hover{
+ color:#fff;background:#b6f2c923;box-shadow:inset 0 1px 1px #c5f7da28;transform:translateY(-1px)
+}
+#ui #group button[aria-pressed="true"],#ui .seg button[aria-pressed="true"],#human .rates button.active,#human .bones[aria-pressed="true"]{
+ color:#124b31;background:var(--fv-control-selected);border-color:#83bd9a;box-shadow:inset 0 1px 2px #eafff1d9,0 2px 7px #082e2360;font-weight:650
+}
+#human .bones[aria-pressed="true"]:hover{color:#103d28;background:linear-gradient(155deg,#d5f4df,#9ed8b3)}
+#ui td button[data-group]{color:#176342;font-weight:650}
+#ui td button[data-group]:hover{color:#07834e;text-shadow:0 1px 0 #b6e5c9;transform:translateY(-1px)}
+/* Four section cards retain the mouse-following spotlight and directional lift. */
+#ui .branches a,#ui .branches a:hover,#ui .branches a:focus-visible,#ui .branches a:active{
+ background:radial-gradient(ellipse at 0 50%,var(--light),transparent 74%),linear-gradient(138deg,#25533f,#163c2f 78%);border-color:#28533d
+}
+#ui .branches a:hover,#ui .branches a:focus-visible{border-color:#468763}
+#ui .branches span{color:#c4ddd0}
+#ui .branches i:last-child{color:#c2decb}
+@media(prefers-reduced-motion:reduce){
+ #ui :is(.btn,.spotlabel b,.camButtons button,#jumps button,#togglePlay,#startOver,#speed,.seg button),
+ #human :is(.bones,.resetview,.play,#download,#peak,.rates button),#nav :is(.paper,#mobile){transition:none!important;transform:none!important}
+}
 </style></head><body><div id="nav">
  <header class="shell bar">
-  <a href="#home" class="brand" aria-label="ForceView 首页"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="currentColor"/><path d="M8.5 21v-4m5.3 9.7V11.3m5.2 19V7.7m5.2 17.5V12.8m5.3 8.8v-5.2" stroke="white" stroke-linecap="round" stroke-width="3"/></svg>Force<span>View</span></a>
-  <nav id="tabs"><a href="#home">项目全景</a><details><summary>数据与模型 <i data-i="down"></i></summary><div><a href="#data"><i data-i="pulse"></i>人体数据回放</a><a href="#model"><i data-i="chip"></i>EMG2Force 预测</a></div></details><details><summary>仿真实验 <i data-i="down"></i></summary><div><a href="#grasp"><i data-i="cube"></i>基础抓取</a><a href="#pd"><i data-i="tune"></i>PD 力控制</a><a href="#real"><i data-i="wave"></i>实测力回放</a><a href="#slip"><i data-i="shield"></i>自适应防滑</a></div></details><a href="#compare">四组对照</a></nav>
-  <a class="paper" href="https://forceband-emg.github.io/" target="_blank" rel="noopener">ForceBand 原文 <i data-i="out"></i></a>
+  <div class="brand-lockup"><a href="#home" class="brand" aria-label="ForceView 首页"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="currentColor"/><path d="M8.5 21v-4m5.3 9.7V11.3m5.2 19V7.7m5.2 17.5V12.8m5.3 8.8v-5.2" stroke="white" stroke-linecap="round" stroke-width="3"/></svg>Force<span>View</span></a><span class="author-signature">TiAmif</span></div>
+   <div class="page-indicator" role="status" aria-live="polite"><span class="page-dot" aria-hidden="true"></span><span class="page-caption">当前页面</span><strong id="currentPage">项目全景</strong></div>
+  <a class="paper" aria-label="ForceBand 原文" href="https://forceband-emg.github.io/" target="_blank" rel="noopener">ForceBand 原文 <i data-i="out"></i></a>
   <button id="mobile" aria-label="展开导航" aria-expanded="false"><i data-i="menu"></i></button>
  </header>
 </div>
@@ -5331,6 +5472,33 @@ function links(){
  }
 }
 links()
+
+// The light, border highlight and directional lift follow the pointer.
+for(const card of $$('#home .branches a')){
+ const update=e=>{
+   if(e.pointerType==='touch')return
+   const rect=card.getBoundingClientRect()
+   if(!rect.width||!rect.height)return
+   const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))
+   const y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))
+   card.style.setProperty('--spot-x',(x*100).toFixed(2)+'%')
+   card.style.setProperty('--spot-y',(y*100).toFixed(2)+'%')
+   card.style.setProperty('--spot-rx',((y-.5)*9).toFixed(2)+'deg')
+   card.style.setProperty('--spot-ry',((.5-x)*11).toFixed(2)+'deg')
+ }
+ card.addEventListener('pointerenter',update)
+ card.addEventListener('pointermove',update)
+ card.addEventListener('pointerleave',()=>{
+   card.style.setProperty('--spot-rx','0deg');card.style.setProperty('--spot-ry','0deg')
+ })
+ card.addEventListener('focus',()=>{
+   if(card.matches(':focus-visible')){
+    card.style.setProperty('--spot-x','50%');card.style.setProperty('--spot-y','50%')
+    card.style.setProperty('--spot-rx','0deg');card.style.setProperty('--spot-ry','0deg')
+   }
+ })
+}
+
 const meta={
  data:['人体数据回放','同步查看三段实拍、五指受力与肌电信号。手部姿态为示意重建。'],
  model:['EMG2Force 指尖力预测','用 8 路 sEMG 和 10 维 IMU 进行离线推理，与 FSR 实测力逐时刻对照。'],
@@ -5347,7 +5515,7 @@ const titlebar=(k,action='',report=false)=>'<div class="crumb"><a href="#home">�
 const nextLink=k=>{let j=pages[pages.indexOf(k)+1];return j?'<a href="#'+j+'">'+meta[j][0]+icon('arrow')+'</a>':''}
 const endbar=k=>'<div class="tail end"><a href="#home">'+icon('left')+'返回全景</a>'+nextLink(k)+'</div>'
 const buttons=(id,items,value)=>'<div class="seg" id="'+id+'">'+items.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(String(value)===String(k))+'">'+l+'</button>').join('')+'</div>'
-const select=(id,label,items,value)=>'<label class="field">'+label+'<select id="'+id+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(String(v)===String(value)?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'
+const select=(id,label,items,value)=>'<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(String(v)===String(value)?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'
 const bindSeg=(id,fn)=>{const e=$('#'+id);if(!e)return;e.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;Array.from(e.children).forEach(n=>n.setAttribute('aria-pressed',String(n===b)));fn(b.dataset.v)}}
 const downloadBtn=(key,label='下载数据')=>'<button class="btn" data-save="'+key+'">'+icon('download')+label+'</button>'
 const reportBtn=k=>link('report/'+k,'实验报告','doc')
@@ -5406,7 +5574,105 @@ function about(){
  <p>三维模型来自 Google DeepMind MuJoCo Menagerie 的 Franka Emika Panda，已转换为网页网格并调整外观。Three.js 用于三维显示。网页端的控制与对照演示为 ForceView 的仿真扩展。</p>${downloadBtn('license','Panda 模型许可')}</article>
  `+endbar('about')
 }
+
+let pickerCleanup=[], activePicker=null
+function clearPickers(){
+ if(activePicker)activePicker.close()
+ pickerCleanup.forEach(fn=>fn());pickerCleanup=[]
+}
+// Use one document handler so navigating repeatedly never accumulates listeners.
+document.addEventListener('pointerdown',e=>{if(activePicker&&!activePicker.root.contains(e.target))activePicker.close()})
+function enhancePickers(){
+ for(const native of $$('#detail .field select')){
+   const root=document.createElement('div'),button=document.createElement('button'),menu=document.createElement('div')
+   root.className='fv-select'
+   button.type='button';button.className='fv-trigger';button.setAttribute('role','combobox')
+   button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false')
+   const label=native.parentElement.querySelector('label')
+   button.setAttribute('aria-label',label?.textContent||'选择')
+   menu.className='fv-menu';menu.id='fv-list-'+native.id;menu.setAttribute('role','listbox')
+   menu.setAttribute('aria-label',label?.textContent||'选项')
+   button.setAttribute('aria-controls',menu.id)
+   button.innerHTML='<span class="fv-value"></span><span class="fv-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg></span>'
+   root.append(button,menu);native.after(root)
+   let index=-1,opened=false
+   const options=()=>Array.from(native.options)
+   const items=()=>Array.from(menu.children)
+   const available=i=>i>=0&&i<native.options.length&&!native.options[i].disabled
+   function highlight(i){
+     index=i
+     items().forEach((el,j)=>el.classList.toggle('is-active',opened&&j===index))
+     if(opened&&items()[index]){
+       button.setAttribute('aria-activedescendant',items()[index].id)
+       const item=items()[index];const parent=menu.getBoundingClientRect(),rect=item.getBoundingClientRect()
+       if(rect.bottom>parent.bottom)menu.scrollTop+=rect.bottom-parent.bottom+4
+       if(rect.top<parent.top)menu.scrollTop-=parent.top-rect.top+4
+     } else button.removeAttribute('aria-activedescendant')
+   }
+   function sync(){
+     button.querySelector('.fv-value').textContent=native.selectedOptions[0]?.textContent||'请选择'
+     button.disabled=native.disabled||native.options.length===0
+     menu.replaceChildren(...options().map((op,i)=>{
+       const row=document.createElement('div');row.className='fv-option';row.id=menu.id+'-'+i
+       row.dataset.index=String(i);row.setAttribute('role','option')
+       row.setAttribute('aria-selected',String(i===native.selectedIndex));row.setAttribute('aria-disabled',String(op.disabled))
+       const span=document.createElement('span');span.textContent=op.textContent
+       const check=document.createElement('span');check.className='fv-check';check.textContent='✓';check.setAttribute('aria-hidden','true')
+       row.append(span,check);return row
+     }))
+     if(button.disabled&&opened)close()
+     highlight(native.selectedIndex)
+   }
+   function open(){
+     if(button.disabled||opened)return
+     if(activePicker)activePicker.close()
+     opened=true;activePicker={root,close}
+     const rect=button.getBoundingClientRect()
+     root.classList.toggle('left',rect.right<180)
+     root.classList.toggle('up',innerHeight-rect.bottom<Math.min(300,options().length*37+15)&&rect.top>innerHeight-rect.bottom)
+     root.classList.add('open');button.setAttribute('aria-expanded','true');highlight(native.selectedIndex)
+   }
+   function close(){
+     opened=false;root.classList.remove('open');button.setAttribute('aria-expanded','false');highlight(-1)
+     if(activePicker?.root===root)activePicker=null
+   }
+   function choose(i){
+     if(!available(i))return
+     const changed=native.selectedIndex!==i
+     native.selectedIndex=i;close();sync()
+     if(changed){
+       native.dispatchEvent(new Event('input',{bubbles:true}))
+       native.dispatchEvent(new Event('change',{bubbles:true}))
+     }
+     button.focus({preventScroll:true})
+   }
+   button.addEventListener('click',()=>opened?close():open())
+   button.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&opened){e.preventDefault();e.stopPropagation();close();return}
+     if(e.key==='Tab'){close();return}
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();if(opened)choose(index);else open();return}
+     if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+     e.preventDefault()
+     if(!opened){open();return}
+     const n=native.options.length,dir=e.key==='ArrowUp'||e.key==='End'?-1:1
+     let next=e.key==='Home'?0:e.key==='End'?n-1:Math.max(0,Math.min(n-1,index+dir))
+     for(let tries=0;tries<n&&!available(next);tries++)next=(next+dir+n)%n
+     highlight(next)
+   })
+   menu.addEventListener('pointermove',e=>{let row=e.target.closest('[data-index]');if(row&&available(+row.dataset.index))highlight(+row.dataset.index)})
+   menu.addEventListener('pointerdown',e=>e.preventDefault())
+   menu.addEventListener('click',e=>{let row=e.target.closest('[data-index]');if(row)choose(+row.dataset.index)})
+   native.addEventListener('change',sync)
+   const observer=new MutationObserver(sync)
+   observer.observe(native,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','selected','label','value']})
+   if(label)label.addEventListener('click',e=>{e.preventDefault();button.focus({preventScroll:true})})
+   sync();native.hidden=true;native.tabIndex=-1;native.setAttribute('aria-hidden','true')
+   pickerCleanup.push(()=>observer.disconnect())
+ }
+}
+
 function route(){
+ clearPickers()
  const job=++serial
  dispose();dispose=()=>{};currentSim=null
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
@@ -5415,8 +5681,9 @@ function route(){
  let k=report?parts[1]:pages.includes(parts[0])?parts[0]:'home'
  active=k;progress(k)
  navClose()
- document.title='ForceView · '+(k==='home'?'项目全景':meta[k][0])
- $$('#tabs>a,#tabs summary').forEach((e,i)=>e.classList.toggle('chosen',[['home'],['data','model'],['grasp','pd','real','slip'],['compare']][i].includes(k)))
+ const pageName=(k==='home'?'项目全景':meta[k][0])+(report?' · 报告':'')
+ document.title='ForceView · '+pageName
+ $('#currentPage').textContent=pageName
  home.hidden=k!=='home';detail.hidden=!home.hidden;human.hidden=k!=='data'
  detail.replaceChildren()
  window.scrollTo(0,0)
@@ -5429,6 +5696,7 @@ function route(){
  }else if(k==='about')about()
  else if(k==='model')modelPage(job)
  else simPage(k,parts[1]==='play',job)
+ enhancePickers()
 }
 const green='#008675',amber='#d88035',blue='#687bba'
 const legend=lines=>'<div class="keys">'+lines.map(([name,c])=>'<span><u style="background:'+c+'"></u>'+name+'</span>').join('')+'</div>'
