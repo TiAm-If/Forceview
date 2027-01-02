@@ -6,7 +6,7 @@
 
 ## 项目展示
 
-下载 [Forceview.html](数据展示/Forceview.html)，使用现代浏览器打开即可体验完整交互展示，无需安装额外依赖。
+下载 [Forceview.html](ShowAll/Forceview.html)，使用现代浏览器打开即可体验完整交互展示，无需安装额外依赖。
 
 ## 项目结构
 
